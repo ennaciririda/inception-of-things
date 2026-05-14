@@ -1,0 +1,20 @@
+SERVER_IP = "192.168.56.110"
+LOGIN     = "mmaqbour"
+
+Vagrant.configure("2") do |config|
+  config.vm.box              = "bento/debian-13"
+
+  config.vm.define "#{LOGIN}S" do |server|
+    server.vm.hostname = "#{LOGIN}S"
+    server.vm.network "private_network", ip: SERVER_IP
+
+    server.vm.provider "virtualbox" do |v|
+      v.name   = "#{LOGIN}S"
+      v.memory = 1024
+      v.cpus   = 1
+    end
+
+    server.vm.provision "shell", path: "scripts/install.sh",
+      env: { "SERVER_IP" => SERVER_IP }
+  end
+end

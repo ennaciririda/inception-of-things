@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-three
+  labels:
+    app: app-three
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-three
+  template:
+    metadata:
+      labels:
+        app: app-three
+    spec:
+      containers:
+        - name: app-three
+          image: nginx:alpine
+          command: ["/bin/sh","-c"]
+          args:
+            - |
+              cat > /usr/share/nginx/html/index.html <<EOF
+              <!DOCTYPE html>
+              <html>
+              <head><title>App 3</title></head>
+              <body>
+                <h1>This is app 3</h1>
+              </body>
+              </html>
+              EOF
+              nginx -g 'daemon off;'
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-three
+spec:
+  selector:
+    app: app-three
+  ports:
+    - port: 80
+      targetPort: 80
